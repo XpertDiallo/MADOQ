@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #0f172a;
+  background: #fbfcfe;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  --brand-deep: #1e40af;
+  --brand-cyan: #06b6d4;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+@layer components {
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-brand-700/35 focus-visible:ring-offset-1;
+  }
+  .btn-primary {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .input-control {
+    @apply focus-ring h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-700/40;
+  }
+  .kbd {
+    @apply rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-400;
+  }
+  .checkbox {
+    @apply h-4 w-4 rounded border-slate-300 text-brand-700 accent-brand-700 focus:ring-brand-700/20;
+  }
+  .table-grid {
+    display: grid;
+    grid-template-columns: 40px 112px minmax(220px, 1fr) 135px 165px 106px 130px 116px 86px;
+    align-items: center;
+    gap: 12px;
+  }
+  .table-header { height: 44px; }
+  .ticket-row { cursor: default; }
+  .editor-button {
+    @apply focus-ring rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-brand-700;
+  }
+  .editor-button.is-active {
+    @apply bg-brand-50 text-brand-700;
+  }
+}
+
+.prose-editor p.is-editor-empty:first-child::before,
+.prose-editor.ProseMirror:empty::before {
+  color: #94a3b8;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.prose-editor p { margin: 0 0 0.55rem; line-height: 1.6; }
+.prose-editor p:last-child { margin-bottom: 0; }
+.prose-editor ul { margin: 0.45rem 0; padding-left: 1.2rem; list-style-type: disc; }
+.prose-editor strong { font-weight: 700; }
+.mention-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  background: #eef6ff;
+  color: #1e40af;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: #cbd5e1; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }

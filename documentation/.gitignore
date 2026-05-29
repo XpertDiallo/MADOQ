@@ -1,0 +1,12 @@
+# Operating system
+Thumbs.db
+Desktop.ini
+
+# Local/editor files
+.vscode/
+.idea/
+*.tmp
+*.log
+
+# Archives generated locally
+*.zip

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Local runtime
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# OS/editor
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Local archives
+*.zip
